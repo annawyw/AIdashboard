@@ -1,8 +1,7 @@
-"""Header for the public AI Capex dashboard: a navy banner with the dashboard's title in text and a chart of two
-centuries of US inflation, the site's styling, and the page menu as a horizontal row (no sidebar).
+"""Header for the AI Capex dashboard: a navy banner with the dashboard's title in text and a chart of two
+centuries of US inflation, the page styling, and the page menu as a horizontal row (no sidebar).
 
-No logo: the 8:30 logo is not used anywhere in the public version. The bar of links to the other dashboards
-is left out too, because those dashboards are not public. The banner is a link only if HUB_URL is set.
+The banner carries no logo. It is a link only if HUB_URL is set (environment or Streamlit secrets).
 """
 from __future__ import annotations
 
@@ -10,7 +9,6 @@ import os
 
 import streamlit as st
 
-BRAND = "Eight Thirty Macro"
 FONTS = ("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500"
          "&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap")
 SITE_COLORS = {"AI Capex": "#6d3fd1"}  # this dashboard's colour in the site's logo bars
@@ -60,15 +58,15 @@ def header(title: str, section: str) -> None:
     import random as _random
     import html as _html
     pool = FACTS_BY.get(section) or FACTS
-    fk = f"_etm_fact_{section}"
+    fk = f"_aic_fact_{section}"
     if fk not in st.session_state:
         st.session_state[fk] = _random.randrange(len(pool))
     _ft, _fs, _fu = pool[st.session_state[fk] % len(pool)]
     fact, fsrc, furl = _html.escape(_ft), _html.escape(_fs), _html.escape(_fu)
     import html as _h2
     title_html = _h2.escape(title)
-    mast_open = (f'<a class="etm-mast" href="{_h2.escape(hub)}" target="_top">'
-                 if hub else '<div class="etm-mast" role="banner">')
+    mast_open = (f'<a class="aic-mast" href="{_h2.escape(hub)}" target="_top">'
+                 if hub else '<div class="aic-mast" role="banner">')
     mast_close = "</a>" if hub else "</div>"
     st.html(f"""
 <style>
@@ -90,7 +88,7 @@ def header(title: str, section: str) -> None:
   [data-testid="stMain"] h1, [data-testid="stMain"] h2, [data-testid="stMain"] h3,
   [data-testid="stMain"] h4, [data-testid="stMain"] h5 {{ color:{NAVY} !important; }}
   [data-testid="stMain"] h1, [data-testid="stMain"] h2 {{ font-weight:600 !important; letter-spacing:-.015em; }}
-  [data-testid="stMain"] a:not(.etm-mast):not(.etm-dir a) {{ color:{DEEP_BLUE}; }}
+  [data-testid="stMain"] a:not(.aic-mast):not(.aic-dir a) {{ color:{DEEP_BLUE}; }}
   [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {{ color:{MUTED} !important; }}
   /* buttons: solid navy pill (primary), outlined blue pill (secondary) */
   [data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"] {{
@@ -134,7 +132,7 @@ def header(title: str, section: str) -> None:
   [data-testid="stMetricDelta"] div, [data-testid="stMetricDelta"] p {{ font-family:inherit !important; font-size:inherit !important; }}
   /* page menus: the dashboard bar in reverse. White strip with a light-blue edge (page menus only; filter
      pills elsewhere get the same pills without the strip) */
-  :is([class*="st-key-etm_pg_"], [class*="st-key-fc_pg_"], [class*="st-key-fiscal_pg_"]) .stButtonGroup > div {{ background:#fff; border:1px solid rgba(111,168,255,.55);
+  :is([class*="st-key-aic_pg_"], [class*="st-key-fc_pg_"], [class*="st-key-fiscal_pg_"]) .stButtonGroup > div {{ background:#fff; border:1px solid rgba(111,168,255,.55);
     border-radius:999px; padding:5px; width:fit-content !important; gap:6px; }}
   /* pills: navy text in light-blue outlines; the chosen one solid navy with white text */
   button[data-variant="pills"] {{ background:#fff !important; color:{NAVY} !important;
@@ -163,34 +161,34 @@ def header(title: str, section: str) -> None:
   [data-testid="stExpander"] details {{ border-color:{LINE} !important; border-radius:12px !important; }}
   [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"],
   [data-testid="stSidebarNav"], [data-testid="collapsedControl"] {{ display: none !important; }}
-  .etm-mast {{ display:flex; align-items:center; gap:28px; background:{NAVY}; color:#fff; border-radius:12px;
+  .aic-mast {{ display:flex; align-items:center; gap:28px; background:{NAVY}; color:#fff; border-radius:12px;
     padding:30px 40px; margin:-8px 0 10px; text-decoration:none; }}
-  .etm-title {{ flex:none; color:#fff; font:700 44px/1 "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  .aic-title {{ flex:none; color:#fff; font:700 44px/1 "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
     letter-spacing:-.01em; white-space:nowrap; }}
-  .etm-chart {{ flex:1 1 auto; min-width:120px; height:68px; width:100%; object-fit:fill; }}
-  .etm-fact {{ flex:0 0 250px; display:flex; flex-direction:column; gap:5px; align-self:center;
+  .aic-chart {{ flex:1 1 auto; min-width:120px; height:68px; width:100%; object-fit:fill; }}
+  .aic-fact {{ flex:0 0 250px; display:flex; flex-direction:column; gap:5px; align-self:center;
     border-left:1px solid rgba(111,168,255,.35); padding-left:20px; }}
-  .etm-fact .k {{ font:500 11.5px/1 "IBM Plex Mono",ui-monospace,monospace; letter-spacing:.14em;
+  .aic-fact .k {{ font:500 11.5px/1 "IBM Plex Mono",ui-monospace,monospace; letter-spacing:.14em;
     text-transform:uppercase; color:{LINK_BLUE}; }}
-  .etm-fact .t {{ font:400 13.5px/1.4 "IBM Plex Sans",system-ui,sans-serif; color:rgba(255,255,255,.88); }}
-  .etm-fact .s {{ font:400 10.5px/1.3 "IBM Plex Sans",system-ui,sans-serif; color:rgba(255,255,255,.5); }}
+  .aic-fact .t {{ font:400 13.5px/1.4 "IBM Plex Sans",system-ui,sans-serif; color:rgba(255,255,255,.88); }}
+  .aic-fact .s {{ font:400 10.5px/1.3 "IBM Plex Sans",system-ui,sans-serif; color:rgba(255,255,255,.5); }}
   /* one row: the page is 1400px wide so all 14 pills fit; in a narrower window the bar wraps, never cut off (Dec 7, 2026) */
-  .etm-dir {{ display:flex; flex-wrap:nowrap; justify-content:space-between; align-items:center; gap:6px; background:{NAVY};
+  .aic-dir {{ display:flex; flex-wrap:nowrap; justify-content:space-between; align-items:center; gap:6px; background:{NAVY};
     border-radius:12px; padding:12px 18px; margin:0 0 16px; white-space:nowrap; }}
-  @media (max-width:1389px) {{ .etm-dir {{ flex-wrap:wrap; justify-content:center; gap:8px 6px; }} }}
-  .etm-dir::-webkit-scrollbar {{ display:none; }}
+  @media (max-width:1389px) {{ .aic-dir {{ flex-wrap:wrap; justify-content:center; gap:8px 6px; }} }}
+  .aic-dir::-webkit-scrollbar {{ display:none; }}
   /* pill buttons in the MACRO type (IBM Plex Mono), chart blue, light blue and white */
-  .etm-dir a {{ display:block; padding:7px 7px 6px; text-decoration:none; color:{LINK_BLUE};
+  .aic-dir a {{ display:block; padding:7px 7px 6px; text-decoration:none; color:{LINK_BLUE};
     font:500 14px/1.25 "IBM Plex Mono",ui-monospace,monospace; letter-spacing:0;
     border:1.5px solid rgba(111,168,255,.55); border-radius:999px; transition:border-color .15s,color .15s,background .15s; }}
-  .etm-dir a:hover {{ color:#fff; border-color:#a9cbff; background:rgba(111,168,255,.12); }}
-  .etm-dir a[aria-current="page"] {{ color:{NAVY}; background:#fff; border-color:#fff; }}
-  .etm-dir a.soon {{ opacity:.45; }}
-  @media (max-width:860px) {{ .etm-mast {{ padding:20px 22px; gap:18px; }} .etm-title {{ font-size:32px; }}
-    .etm-chart {{ height:48px; }} .etm-fact {{ display:none; }} .etm-dir a {{ font-size:13px; padding:6px 11px 5px; }} }}
-  @media (max-width:560px) {{ .etm-title {{ font-size:26px; white-space:normal; }} .etm-chart {{ display:none; }} }}
+  .aic-dir a:hover {{ color:#fff; border-color:#a9cbff; background:rgba(111,168,255,.12); }}
+  .aic-dir a[aria-current="page"] {{ color:{NAVY}; background:#fff; border-color:#fff; }}
+  .aic-dir a.soon {{ opacity:.45; }}
+  @media (max-width:860px) {{ .aic-mast {{ padding:20px 22px; gap:18px; }} .aic-title {{ font-size:32px; }}
+    .aic-chart {{ height:48px; }} .aic-fact {{ display:none; }} .aic-dir a {{ font-size:13px; padding:6px 11px 5px; }} }}
+  @media (max-width:560px) {{ .aic-title {{ font-size:26px; white-space:normal; }} .aic-chart {{ display:none; }} }}
 </style>
-{mast_open}<span class="etm-title">{title_html}</span><img class="etm-chart" src="{CHART_SRC}" alt="Two centuries of US inflation" title="Two centuries of U.S. inflation: annual inflation, 1825–2025"><div class="etm-fact" title="Source: {fsrc} ({furl})"><span class="k">Did you know?</span><span class="t">{fact}</span></div>{mast_close}""")
+{mast_open}<span class="aic-title">{title_html}</span><img class="aic-chart" src="{CHART_SRC}" alt="Two centuries of US inflation" title="Two centuries of U.S. inflation: annual inflation, 1825–2025"><div class="aic-fact" title="Source: {fsrc} ({furl})"><span class="k">Did you know?</span><span class="t">{fact}</span></div>{mast_close}""")
 
 
 def page_menu(pages: list, current) -> None:
@@ -199,6 +197,6 @@ def page_menu(pages: list, current) -> None:
         return
     titles = [p.title for p in pages]
     choice = st.pills("Page", titles, default=current.title, label_visibility="collapsed",
-                      key=f"etm_pg_{current.url_path}")
+                      key=f"aic_pg_{current.url_path}")
     if choice and choice != current.title:
         st.switch_page(pages[titles.index(choice)])
