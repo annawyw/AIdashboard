@@ -1,4 +1,4 @@
-"""AI Capex Cycle dashboard, public version. This file is the app's entry point.
+"""AI Capex Dashboard, public version. This file is the app's entry point.
 
 Run:   streamlit run ai_boom_dashboard.py
 Keys:  FRED_API_KEY and BEA_API_KEY (recommended) and FMP_API_KEY (optional), in Streamlit secrets
@@ -7,7 +7,7 @@ Keys:  FRED_API_KEY and BEA_API_KEY (recommended) and FMP_API_KEY (optional), in
 """
 import streamlit as st
 
-st.set_page_config(page_title="AI Capex Cycle", layout="wide",
+st.set_page_config(page_title="AI Capex Dashboard", layout="wide",
                    initial_sidebar_state="collapsed")
 
 import ai_dashboard as ai  # noqa: E402
@@ -22,6 +22,6 @@ PAGES = [
     st.Page(ai.page(ai.compute_page), title="Compute prices", url_path="compute"),
 ]
 current = st.navigation(PAGES, position="hidden")
-brand.header("AI Capex Cycle", "AI Capex")
+brand.header("AI Capex Dashboard")
 brand.page_menu(PAGES, current)
 current.run()

@@ -1,11 +1,11 @@
-# AI Capex Cycle
+# AI Capex Dashboard
 
 A Streamlit dashboard on the AI investment cycle, in six pages: Real economy, Firm level, Financial markets,
 Leading signals, Labor market and Compute prices.
 
 Files: `ai_boom_dashboard.py` is the entry point, `ai_dashboard.py` holds the pages and data downloads,
 `ai_boom_reference.py` holds figures without a free data feed (each with its source), `brand.py` is the
-page header and styling, and `store.py` keeps saved copies of the downloads.
+page title and styling, and `store.py` keeps saved copies of the downloads.
 
 ## Update the live app
 
