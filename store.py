@@ -1,4 +1,4 @@
-"""Saved copies of everything the AI Capex dashboard downloads, in ai-capex\\data.
+"""Saved copies of everything the AI Capex dashboard downloads, in the data folder next to this file.
 
 Each dataset is downloaded once and kept on disk. It is downloaded again only after the next
 end-of-day cutoff (5 pm Eastern on a weekday, when the day's closes are in and FRED has posted the
