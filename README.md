@@ -1,14 +1,7 @@
-# AI Capex Cycle (public version)
+# AI Capex Cycle
 
-The public copy of the Eight Thirty Macro AI Capex dashboard: six pages (Real economy, Firm level,
-Financial markets, Leading signals, Labor market, Compute prices). It is the same code as the `ai-capex`
-app on the Eight Thirty Macro site, with three differences:
-
-- `ai_boom_dashboard.py` is the entry point (the name the Streamlit deployment already uses). It does
-  what `app.py` does in `ai-capex`.
-- `brand.py` shows a navy banner with the title in text and the site's styling. It has no 8:30 logo and
-  no bar of links to the other dashboards, which are not public.
-- Messages about a missing BEA key point to the app's secrets, not to the local key file.
+AI Capex dashboard has six pages (Real economy, Firm level,
+Financial markets, Leading signals, Labor market, Compute prices). 
 
 ## Update the live app
 
